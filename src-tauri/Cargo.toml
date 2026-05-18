@@ -1,0 +1,56 @@
+[package]
+name = "clipflow"
+version = "0.1.0"
+edition = "2021"
+description = "ClipFlow - 跨平台智能剪贴板管理器"
+authors = ["ClipFlow Team"]
+license = "MIT"
+rust-version = "1.77.2"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# Tauri 核心框架
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-shell = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-clipboard-manager = "2"
+
+# 序列化
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# 数据库
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+# 正则表达式
+regex = "1"
+
+# 时间处理
+chrono = { version = "0.4", features = ["serde"] }
+
+# Base64 编解码
+base64 = "0.22"
+
+# UUID 唯一标识
+uuid = { version = "1", features = ["v4", "serde"] }
+
+# 日志
+log = "0.4"
+env_logger = "0.11"
+
+# 剪贴板监控 (跨平台)
+arboard = "3"
+
+# 系统目录
+dirs = "6"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
